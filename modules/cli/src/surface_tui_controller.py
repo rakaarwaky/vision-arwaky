@@ -175,7 +175,7 @@ class ModelScreen(Screen):
             Static("[bold yellow]Model Manager[/]\n", id="title"),
             Static("Scanning for models...", id="model_list"),
             Input(
-                placeholder="Browse directory (e.g. /home/raka/models)", id="browse_dir"
+                placeholder="Browse directory (e.g. $HOME/models)", id="browse_dir"
             ),
             Horizontal(
                 Button("🔍 Scan", id="scan", variant="primary"),
