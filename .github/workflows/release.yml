@@ -148,11 +148,13 @@ jobs:
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "v${{ steps.version.outputs.tag }}"
 
   # ── Tag branch: test → build → smoke → provenance → publish ─────────────
+  # The tag-push path is independent of open-release-pr (which only runs on
+  # workflow_dispatch from main). It must not be a `needs` of `test`, or every
+  # job is skipped on a tag push/dispatch-on-tag — the v3.1.0 failure.
   test:
     name: Release test suite
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: [open-release-pr]
     if: github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
