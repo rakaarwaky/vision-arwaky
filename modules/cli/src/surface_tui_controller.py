@@ -174,9 +174,7 @@ class ModelScreen(Screen):
         yield Vertical(
             Static("[bold yellow]Model Manager[/]\n", id="title"),
             Static("Scanning for models...", id="model_list"),
-            Input(
-                placeholder="Browse directory (e.g. $HOME/models)", id="browse_dir"
-            ),
+            Input(placeholder="Browse directory (e.g. $HOME/models)", id="browse_dir"),
             Horizontal(
                 Button("🔍 Scan", id="scan", variant="primary"),
                 Button(_BACK_LABEL, id="back"),
