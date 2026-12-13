@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vision-arwaky"
-version = "3.0.0"
+version = "3.1.0"
 description = "MCP server for unified image and video processing"
 requires-python = ">=3.12"
 authors = [
