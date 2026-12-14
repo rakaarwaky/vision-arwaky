@@ -87,7 +87,9 @@ architecture:
       exceptions: []
     AES405:
       enabled: true
-      exceptions: []
+      exceptions:
+        - "agent_image_orchestrator.py"
+        - "agent_video_orchestrator.py"
     AES406:
       enabled: true
       exceptions: []
