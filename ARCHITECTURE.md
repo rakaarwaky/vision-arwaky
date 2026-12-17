@@ -494,10 +494,6 @@ AI agents frequently make this mistake: do NOT create `surface/`, `taxonomy/`, `
 project-root/
 ├── crates|packages|modules/
 │   ├── shared/
-│   ├── <feature-a>/
-│   ├── <feature-b>/
-│   ├── <surface-a>/
-│   └── <surface-b>/
 ├── Cargo.toml / package.json / pyproject.toml
 ```
 
@@ -509,7 +505,7 @@ project-root/
 | Surface | `crates/<name-surfaces>/` | `surface_*` | a surface folder | `DESIGN.md` + `BACKLOG.md` |
 | Shared | `crates/shared/<domain>/` | `contract_*` + `taxonomy_*` + `utility_*` | the shared folder | `DATA.md` + `BACKLOG.md` |
 
-### AES701 — Shared Folder Purity
+### AES701 — Shared-Crate Purity
 
 | Field | Value |
 | ----- | ----- |
