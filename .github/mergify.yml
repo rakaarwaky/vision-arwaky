@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://docs.mergify.com/mergify-configuration-schema.json
+# Mergify merge queue and PR hygiene for this repository.
+#
+# Mergify reads this file from the repository default branch, `main`.
+#
+# Security: only PRs authored by `rakaarwaky` may enter the queue.
+
+defaults:
+  queue_rule:
+    # `rebase` creates a new commit on top of main without a force-push.
+    # Safe under GitHub branch protection with strict_required_status_checks_policy
+    # (which rejects force-pushes). Use `merge` only when no check policy
+    # is enforced.
+    update_method: rebase
+    merge_method: squash
+    # Size against cold-cache CI duration, not warm local runs.
+    checks_timeout: 15m
+    merge_conditions:
+      # One check-success per CI check that must pass before merge.
+      # All 6 required status checks from branch protection (strict mode).
+      - check-success = Format (ruff format)
+      - check-success = Lint (ruff check + mypy)
+      - check-success = Build package
+      - check-success = Tests (pytest) (3.12)
+      - check-success = Tests (pytest) (3.13)
+      - check-success = Self-Lint (lint-arwaky-cli)
+
+merge_queue:
+  max_parallel_checks: 1
+  status_comments: outcomes
+  queue_controls_comment: true
+
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+    - -draft
+    - -conflict
+    - author = rakaarwaky
+  post_comment: true
+  reporting_method: check-runs
+
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+      - author = rakaarwaky
+
+pull_request_rules:
+  - name: warn-on-conflicts
+    conditions:
+      - conflict
+      - -merged
+      - -closed
+    actions:
+      label:
+        add:
+          - conflict
+
+  # Auto-queue when CI passes
+  - name: auto-merge-queue
+    conditions:
+      - -draft
+      - -closed
+      - author = rakaarwaky
+    actions:
+      queue:
+        name: default
+
+  # Notify when a PR merges
+  - name: merged-notification
+    conditions:
+      - merged
+      - base = main
+    actions:
+      comment:
+        message: Merged via the merge queue. Thanks for the contribution!
+
+scopes:
+  source:
+    files: {}
