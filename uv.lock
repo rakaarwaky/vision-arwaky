@@ -1943,7 +1943,7 @@ wheels = [
 
 [[package]]
 name = "vision-arwaky"
-version = "3.1.1"
+version = "3.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },
