@@ -155,9 +155,14 @@ jobs:
     name: Release test suite
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # On a dispatch from main (the open-release-pr path) the release chain
+    # continues on the tag push after the PR merges, so only run the gate
+    # here when the dispatch is NOT on the default branch. workflow_dispatch
+    # inputs are not exposed when the dispatch ref is a tag, so check the
+    # branch instead of inputs.tag.
     if: >
       github.event_name == 'push' ||
-      (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     steps:
       - uses: actions/checkout@v4
 
@@ -272,7 +277,9 @@ jobs:
     name: Create GitHub Release and publish to PyPI
     runs-on: ubuntu-latest
     needs: [smoke-test, provenance]
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+    if: >
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     environment: pypi
     permissions:
       contents: write
