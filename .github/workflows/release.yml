@@ -155,7 +155,9 @@ jobs:
     name: Release test suite
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: github.event_name == 'push'
+    if: >
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.tag != '')
     steps:
       - uses: actions/checkout@v4
 
